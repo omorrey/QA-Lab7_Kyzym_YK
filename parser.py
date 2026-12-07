@@ -27,3 +27,8 @@ def parser(output):
             "Cwnd": round(cwnd / BYTES["K"], 2),
         })
     return result
+
+
+def duration(interval):
+    start, end = re.findall(r"\d+\.\d+", interval)
+    return float(end) - float(start)

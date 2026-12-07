@@ -14,11 +14,11 @@ def client(server_ip):
         text=True,
     )
     try:
-        output, error = process.communicate(timeout=30)
+        output, error = process.communicate(timeout=60)
     except subprocess.TimeoutExpired:
         process.kill()
         output, error = process.communicate()
-        error = error or "iperf3 не відповів за 30 секунд"
+        error = error or "iperf3 не відповів за 60 секунд"
     return output, error
 
 
